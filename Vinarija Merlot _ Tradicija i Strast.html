@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<!-- saved from url=(0040)https://vinarija-merlot-0egm.arcada.app/ -->
+<html lang="sr"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <link rel="icon" type="image/svg+xml" href="https://vinarija-merlot-0egm.arcada.app/favicon.svg">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Vinarija Merlot - Porodična vinarija sa tradicijom dugom preko 120 godina. Posetite nas i otkrijte vrhunska vina i nezaboravne degustacije.">
+    <title>Vinarija Merlot | Tradicija i Strast</title>
+    <script data-arena-recording="true">(function(){
+"use strict";
+var SK="__arena_rec",RRWEB_CDN="https://cdn.jsdelivr.net/npm/rrweb@2.0.0-alpha.4/dist/rrweb.min.js";
+var MAX_RECORDING_MS=600000,MAX_RRWEB_EVENTS=30000,MAX_INTERACTIONS=5000,MAX_CURSOR_POINTS=10000,recStopped=false;
+var stored=null;try{var raw=sessionStorage.getItem(SK);if(raw)stored=JSON.parse(raw);}catch(ex){}
+var meta=stored?stored.m||null:null,rrwebEvents=stored?stored.r||[]:[],rrwebStarted=false,startTime=stored?stored.st||Date.now():Date.now();
+var interactions=stored?stored.i||[]:[],cursorPath=stored?stored.c||[]:[],lastCursorSample=0,lastScrollSample=0;
+var pageHeight=document.documentElement.scrollHeight;
+var viewport={width:window.innerWidth,height:window.innerHeight};
+function isCapped(){if(recStopped)return true;if(Date.now()-startTime>=MAX_RECORDING_MS){recStopped=true;return true;}return false;}
+function persist(){try{var d=JSON.stringify({r:rrwebEvents,i:interactions,c:cursorPath,m:meta,st:startTime});sessionStorage.setItem(SK,d);}catch(ex){rrwebEvents=rrwebEvents.slice(Math.floor(rrwebEvents.length/2));try{sessionStorage.setItem(SK,JSON.stringify({r:rrwebEvents,i:interactions,c:cursorPath,m:meta,st:startTime}));}catch(ex2){}}}
+setInterval(persist,5000);
+window.addEventListener("resize",function(){viewport={width:window.innerWidth,height:window.innerHeight};pageHeight=document.documentElement.scrollHeight;});
+document.addEventListener("click",function(e){if(isCapped()||interactions.length>=MAX_INTERACTIONS)return;var el=e.target;var tag=el.tagName?el.tagName.toLowerCase():"";var text=(el.textContent||"").trim().substring(0,80);var classes=el.className&&typeof el.className==="string"?el.className.substring(0,120):"";interactions.push({type:"click",t:Date.now()-startTime,x:Math.round(e.clientX),y:Math.round(e.clientY),element:{tag:tag,text:text,classes:classes}});},true);
+window.addEventListener("scroll",function(){if(isCapped()||interactions.length>=MAX_INTERACTIONS)return;var now=Date.now();if(now-lastScrollSample<200)return;lastScrollSample=now;var scrollY=Math.round(window.scrollY||window.pageYOffset||0);var depthPct=pageHeight>viewport.height?Math.min(100,Math.round(((scrollY+viewport.height)/pageHeight)*100)):100;interactions.push({type:"scroll",t:now-startTime,y:scrollY,depth_pct:depthPct});},{passive:true});
+document.addEventListener("mousemove",function(e){if(isCapped()||cursorPath.length>=MAX_CURSOR_POINTS)return;var now=Date.now();if(now-lastCursorSample<250)return;lastCursorSample=now;cursorPath.push([Math.round(e.clientX),Math.round(e.clientY),now-startTime]);},{passive:true});
+document.addEventListener("keydown",function(e){if(isCapped()||interactions.length>=MAX_INTERACTIONS)return;if(e.target&&(e.target.tagName==="INPUT"||e.target.tagName==="TEXTAREA"))return;interactions.push({type:"keydown",t:Date.now()-startTime,key:e.key});},true);
+function buildAnalytics(){if(!meta)return null;var ph=document.documentElement.scrollHeight;var maxScroll=0,clickElements={},firstClick=null,firstScroll=null,totalDistance=0;for(var i=0;i<interactions.length;i++){var ev=interactions[i];if(ev.type==="scroll"){if(ev.depth_pct>maxScroll)maxScroll=ev.depth_pct;if(!firstScroll)firstScroll=ev.t;}if(ev.type==="click"){if(!firstClick)firstClick=ev.t;var key=ev.element.tag+":"+ev.element.text.substring(0,30);clickElements[key]=true;}}for(var j=1;j<cursorPath.length;j++){var dx=cursorPath[j][0]-cursorPath[j-1][0];var dy=cursorPath[j][1]-cursorPath[j-1][1];totalDistance+=Math.sqrt(dx*dx+dy*dy);}var duration=Date.now()-startTime;var clickHeatmap=[];for(var k=0;k<interactions.length;k++){if(interactions[k].type==="click")clickHeatmap.push([interactions[k].x,interactions[k].y]);}return{generation_id:meta.generationId,tournament_id:meta.tournamentId,started_at:new Date(startTime).toISOString(),ended_at:new Date().toISOString(),duration_ms:duration,viewport:viewport,page_height:ph,interactions:interactions,cursor_path:cursorPath,click_heatmap:clickHeatmap,summary:{total_clicks:clickHeatmap.length,total_scrolls:interactions.filter(function(e){return e.type==="scroll";}).length,max_scroll_depth_pct:maxScroll,unique_elements_clicked:Object.keys(clickElements).length,time_to_first_click_ms:firstClick,time_to_first_scroll_ms:firstScroll,cursor_distance_px:Math.round(totalDistance),active_time_ms:duration}};}
+function loadRrweb(){if(rrwebStarted)return;rrwebStarted=true;var s=document.createElement("script");s.src=RRWEB_CDN;s.onload=function(){var rec=(window.rrweb&&window.rrweb.record)||window.rrwebRecord;if(!rec)return;rec({emit:function(event){if(rrwebEvents.length>=MAX_RRWEB_EVENTS||isCapped())return;rrwebEvents.push(event);}});};s.onerror=function(){};document.head.appendChild(s);}
+window.addEventListener("message",function(e){if(!e.data||typeof e.data.type!=="string")return;if(e.data.type==="arena:init"){if(!meta)startTime=Date.now();meta={generationId:e.data.generationId||e.data.modelId,tournamentId:e.data.tournamentId};persist();loadRrweb();if(e.source)e.source.postMessage({type:"arena:init-ack",generationId:meta.generationId},"*");}if(e.data.type==="arena:flush"){var resp={type:"arena:recording-data",generationId:meta?meta.generationId:null,rrwebEvents:rrwebEvents,analytics:buildAnalytics()};try{sessionStorage.removeItem(SK);}catch(ex){}if(e.source)e.source.postMessage(resp,"*");}});
+loadRrweb();
+})();</script><script src="./Vinarija Merlot _ Tradicija i Strast_files/rrweb.min.js.download"></script>
+  <script data-arena-views="true">(function(){var isTop=false;try{isTop=window.self===window.top;}catch(e){}if(!isTop)return;window.__ARENA_META={generationId:"kimi-k2.7-code",tournamentId:"b5de8b89-9ef2-4f34-9235-c38c642a47ec"};var payload={tournamentId:"b5de8b89-9ef2-4f34-9235-c38c642a47ec",modelId:"kimi-k2.7-code"};try{var r=document.referrer;if(r){var u=new URL(r);payload.referrerDomain=u.hostname;}}catch(e){}try{var vid=null;try{vid=localStorage.getItem('arena_vid');}catch(e){}if(!vid){vid=typeof crypto!=="undefined"&&crypto.randomUUID?crypto.randomUUID():(Date.now().toString(36)+Math.random().toString(36).slice(2)).slice(0,32);try{localStorage.setItem('arena_vid',vid);}catch(e){}}if(vid)payload.viewerId=vid;}catch(e){}try{fetch("https://www.designarena.ai/api/agon/page-views",{"method":"POST","headers":{"Content-Type":"application/json"},"body":JSON.stringify(payload),"keepalive":true});}catch(e){}})();</script>
+  <script type="module" crossorigin="" src="./Vinarija Merlot _ Tradicija i Strast_files/index-BwgzTYhi.js.download"></script>
+  <link rel="stylesheet" crossorigin="" href="./Vinarija Merlot _ Tradicija i Strast_files/index-SYnqUEDx.css">
+</head>
+  <body>
+    <div id="root"><div class="min-h-screen bg-[#FDF6E3] flex flex-col" data-source-loc="src/components/Layout.tsx:7:4"><nav class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 bg-gradient-to-b from-[#3E2723]/80 to-transparent py-3 sm:py-5" data-source-loc="src/components/Navbar.tsx:30:4"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" data-source-loc="src/components/Navbar.tsx:37:6"><div class="flex items-center justify-between" data-source-loc="src/components/Navbar.tsx:38:8"><a class="flex items-center gap-2 sm:gap-3 group" data-source-loc="src/components/Navbar.tsx:39:10" href="https://vinarija-merlot-0egm.arcada.app/" data-discover="true"><div class="p-1.5 sm:p-2 rounded-full bg-[#D4AF37]/20 group-hover:bg-[#D4AF37]/30 transition-colors" data-source-loc="src/components/Navbar.tsx:40:12"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-wine w-6 h-6 sm:w-8 sm:h-8 text-[#D4AF37]" aria-hidden="true" data-source-loc="src/components/Navbar.tsx:41:14"><path d="M8 22h8"></path><path d="M7 10h10"></path><path d="M12 15v7"></path><path d="M12 15a5 5 0 0 0 5-5c0-2-.5-4-2-8H9c-1.5 4-2 6-2 8a5 5 0 0 0 5 5Z"></path></svg></div><div class="flex flex-col" data-source-loc="src/components/Navbar.tsx:43:12"><span class="text-xl sm:text-2xl font-bold text-[#F4E4BC] tracking-wider font-serif" data-source-loc="src/components/Navbar.tsx:44:14">MERLOT</span><span class="text-[10px] sm:text-xs text-[#D4AF37] tracking-[0.2em] sm:tracking-[0.3em] uppercase" data-source-loc="src/components/Navbar.tsx:47:14">Vinarija</span></div></a><div class="hidden lg:flex items-center gap-1" data-source-loc="src/components/Navbar.tsx:54:10"><a class="flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium tracking-wide transition-all duration-300 bg-[#D4AF37] text-[#3E2723]" data-source-loc="src/components/Navbar.tsx:59:16" href="https://vinarija-merlot-0egm.arcada.app/" data-discover="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-house w-4 h-4" aria-hidden="true" data-source-loc="src/components/Navbar.tsx:68:18"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>Početna</a><a class="flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium tracking-wide transition-all duration-300 text-[#F4E4BC] hover:text-[#D4AF37] hover:bg-[#D4AF37]/10" data-source-loc="src/components/Navbar.tsx:59:16" href="https://vinarija-merlot-0egm.arcada.app/o-nama" data-discover="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-info w-4 h-4" aria-hidden="true" data-source-loc="src/components/Navbar.tsx:68:18"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>O nama</a><a class="flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium tracking-wide transition-all duration-300 text-[#F4E4BC] hover:text-[#D4AF37] hover:bg-[#D4AF37]/10" data-source-loc="src/components/Navbar.tsx:59:16" href="https://vinarija-merlot-0egm.arcada.app/kontakt" data-discover="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-phone w-4 h-4" aria-hidden="true" data-source-loc="src/components/Navbar.tsx:68:18"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"></path></svg>Kontakt</a><a class="ml-3 px-5 py-2.5 bg-[#D4AF37] hover:bg-[#C9A227] text-[#3E2723] font-semibold rounded-full transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-0.5 whitespace-nowrap text-sm" data-source-loc="src/components/Navbar.tsx:73:12" href="https://vinarija-merlot-0egm.arcada.app/kontakt" data-discover="true">Rezervišite degustaciju</a></div><button class="lg:hidden p-2 rounded-lg text-[#F4E4BC] hover:bg-[#D4AF37]/20 transition-colors" aria-label="Toggle menu" data-source-loc="src/components/Navbar.tsx:82:10"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu w-7 h-7" aria-hidden="true" data-source-loc="src/components/Navbar.tsx:87:50"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg></button></div></div></nav><main class="flex-grow" data-source-loc="src/components/Layout.tsx:9:6"><div class="overflow-hidden" data-source-loc="src/pages/Home.tsx:49:4"><section class="relative min-h-screen flex items-center justify-center" data-source-loc="src/pages/Home.tsx:51:6"><div class="absolute inset-0 bg-cover bg-center bg-no-repeat" data-source-loc="src/pages/Home.tsx:52:8" style="background-image: url(&quot;/images/vineyard-hero.jpg&quot;);"><div class="absolute inset-0 bg-gradient-to-b from-[#3E2723]/70 via-[#3E2723]/50 to-[#3E2723]/80" data-source-loc="src/pages/Home.tsx:58:10"></div></div><div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center pt-24" data-source-loc="src/pages/Home.tsx:61:8" style="opacity: 1;"><div class="mb-6" data-source-loc="src/pages/Home.tsx:67:10" style="opacity: 1; transform: none;"><span class="inline-block px-4 py-1.5 rounded-full bg-[#D4AF37]/20 border border-[#D4AF37]/40 text-[#D4AF37] text-sm tracking-[0.2em] uppercase" data-source-loc="src/pages/Home.tsx:68:12">Porodična vinarija od 1904.</span></div><h1 class="text-5xl sm:text-7xl lg:text-8xl font-bold text-[#F4E4BC] mb-6 font-serif tracking-wide" data-source-loc="src/pages/Home.tsx:73:10" style="opacity: 1; transform: none;">Vinarija <span class="text-[#D4AF37]" data-source-loc="src/pages/Home.tsx:77:21">Merlot</span></h1><p class="text-xl sm:text-2xl text-[#F4E4BC]/90 mb-10 max-w-3xl mx-auto leading-relaxed font-light" data-source-loc="src/pages/Home.tsx:80:10" style="opacity: 1; transform: none;">Gde se tradicija susreće sa strasti. Istinite priče o zemlji, grožđu i ljubavi prema vinu.</p><div class="flex flex-col sm:flex-row gap-4 justify-center" data-source-loc="src/pages/Home.tsx:88:10" style="opacity: 1; transform: none;"><a class="group inline-flex items-center justify-center gap-2 px-8 py-4 bg-[#D4AF37] hover:bg-[#C9A227] text-[#3E2723] font-semibold rounded-full transition-all duration-300 shadow-xl hover:shadow-2xl hover:-translate-y-1" data-source-loc="src/pages/Home.tsx:92:12" href="https://vinarija-merlot-0egm.arcada.app/o-nama" data-discover="true">Upoznajte nas<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right w-5 h-5 group-hover:translate-x-1 transition-transform" aria-hidden="true" data-source-loc="src/pages/Home.tsx:97:14"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a><a class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-transparent border-2 border-[#F4E4BC] text-[#F4E4BC] hover:bg-[#F4E4BC] hover:text-[#3E2723] font-semibold rounded-full transition-all duration-300" data-source-loc="src/pages/Home.tsx:99:12" href="https://vinarija-merlot-0egm.arcada.app/kontakt" data-discover="true">Posetite nas</a></div></div><div class="absolute bottom-8 left-1/2 -translate-x-1/2 text-[#F4E4BC]/70 animate-bounce" data-source-loc="src/pages/Home.tsx:108:8" style="opacity: 1;"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down w-8 h-8" aria-hidden="true" data-source-loc="src/pages/Home.tsx:114:10"><path d="m6 9 6 6 6-6"></path></svg></div></section><section class="bg-[#3E2723] py-16 relative overflow-hidden" data-source-loc="src/pages/Home.tsx:119:6"><div class="absolute inset-0 opacity-10 bg-[url(&#39;https://www.transparenttextures.com/patterns/wood-pattern.png&#39;)]" data-source-loc="src/pages/Home.tsx:120:8"></div><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10" data-source-loc="src/pages/Home.tsx:121:8"><div class="grid grid-cols-1 md:grid-cols-3 gap-8" data-source-loc="src/pages/Home.tsx:122:10"><div class="text-center" data-source-loc="src/pages/Home.tsx:126:16" style="opacity: 1; transform: none;"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-grape w-10 h-10 text-[#D4AF37] mx-auto mb-4" aria-hidden="true" data-source-loc="src/pages/Home.tsx:134:18"><path d="M22 5V2l-5.89 5.89"></path><circle cx="16.6" cy="15.89" r="3"></circle><circle cx="8.11" cy="7.4" r="3"></circle><circle cx="12.35" cy="11.65" r="3"></circle><circle cx="13.91" cy="5.85" r="3"></circle><circle cx="18.15" cy="10.09" r="3"></circle><circle cx="6.56" cy="13.2" r="3"></circle><circle cx="10.8" cy="17.44" r="3"></circle><circle cx="5" cy="19" r="3"></circle></svg><div class="text-4xl sm:text-5xl font-bold text-[#F4E4BC] mb-2 font-serif" data-source-loc="src/pages/Home.tsx:135:18">120+</div><div class="text-[#D4AF37]/80 tracking-wide" data-source-loc="src/pages/Home.tsx:138:18">Godina tradicije</div></div><div class="text-center" data-source-loc="src/pages/Home.tsx:126:16" style="opacity: 1; transform: none;"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-award w-10 h-10 text-[#D4AF37] mx-auto mb-4" aria-hidden="true" data-source-loc="src/pages/Home.tsx:134:18"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"></path><circle cx="12" cy="8" r="6"></circle></svg><div class="text-4xl sm:text-5xl font-bold text-[#F4E4BC] mb-2 font-serif" data-source-loc="src/pages/Home.tsx:135:18">45</div><div class="text-[#D4AF37]/80 tracking-wide" data-source-loc="src/pages/Home.tsx:138:18">Međunarodnih nagrada</div></div><div class="text-center" data-source-loc="src/pages/Home.tsx:126:16" style="opacity: 1; transform: none;"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-users w-10 h-10 text-[#D4AF37] mx-auto mb-4" aria-hidden="true" data-source-loc="src/pages/Home.tsx:134:18"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><path d="M16 3.128a4 4 0 0 1 0 7.744"></path><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><circle cx="9" cy="7" r="4"></circle></svg><div class="text-4xl sm:text-5xl font-bold text-[#F4E4BC] mb-2 font-serif" data-source-loc="src/pages/Home.tsx:135:18">50K+</div><div class="text-[#D4AF37]/80 tracking-wide" data-source-loc="src/pages/Home.tsx:138:18">Zadovoljnih gostiju</div></div></div></div></section><section class="py-16 sm:py-24 bg-[#FDF6E3]" data-source-loc="src/pages/Home.tsx:147:6"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" data-source-loc="src/pages/Home.tsx:148:8"><div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center" data-source-loc="src/pages/Home.tsx:149:10"><div class="relative overflow-hidden rounded-lg" data-source-loc="src/pages/Home.tsx:150:12" style="opacity: 1; transform: none;"><div class="absolute -top-3 -left-3 sm:-top-4 sm:-left-4 w-16 h-16 sm:w-24 sm:h-24 border-t-4 border-l-4 border-[#D4AF37] z-10 pointer-events-none" data-source-loc="src/pages/Home.tsx:157:14"></div><img alt="Vinarija Merlot podrum" class="rounded-lg shadow-2xl w-full h-[300px] sm:h-[400px] lg:h-[500px] object-cover" data-source-loc="src/pages/Home.tsx:158:14" src="./Vinarija Merlot _ Tradicija i Strast_files/cellar.jpg"><div class="absolute -bottom-3 -right-3 sm:-bottom-4 sm:-right-4 w-16 h-16 sm:w-24 sm:h-24 border-b-4 border-r-4 border-[#D4AF37] z-10 pointer-events-none" data-source-loc="src/pages/Home.tsx:163:14"></div></div><div class="space-y-4 sm:space-y-6" data-source-loc="src/pages/Home.tsx:166:12" style="opacity: 1; transform: none;"><span class="text-[#D4AF37] font-semibold tracking-[0.2em] uppercase text-sm" data-source-loc="src/pages/Home.tsx:173:14">Naša priča</span><h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#3E2723] font-serif leading-tight" data-source-loc="src/pages/Home.tsx:176:14">Tradicija koja raste iz zemlje</h2><p class="text-[#5D4037] text-base sm:text-lg leading-relaxed" data-source-loc="src/pages/Home.tsx:179:14">Vinarija Merlot je porodična vinarija posvećena proizvodnji vrhunskih vina od grožđa koje uzgajamo na 45 hektara sopstvenih vinograda. Naša filozofija je jednostavna: poštovati prirodu, pažljivo raditi i biti strpljivi.</p><p class="text-[#5D4037] text-base sm:text-lg leading-relaxed" data-source-loc="src/pages/Home.tsx:184:14">Svaka flaša nosi deo naše istorije, topline doma i ponosa na autentičan srpski terroir. Posetite nas i osetite magiju koju stvara vino.</p><a class="inline-flex items-center gap-2 text-[#D4AF37] hover:text-[#B8941F] font-semibold text-base sm:text-lg transition-colors group" data-source-loc="src/pages/Home.tsx:188:14" href="https://vinarija-merlot-0egm.arcada.app/o-nama" data-discover="true">Saznajte više o nama<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right w-5 h-5 group-hover:translate-x-1 transition-transform" aria-hidden="true" data-source-loc="src/pages/Home.tsx:193:16"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div></div></div></section><section class="py-24 bg-[#3E2723] relative" data-source-loc="src/pages/Home.tsx:201:6"><div class="absolute inset-0 opacity-5 bg-[url(&#39;https://www.transparenttextures.com/patterns/cubes.png&#39;)]" data-source-loc="src/pages/Home.tsx:202:8"></div><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10" data-source-loc="src/pages/Home.tsx:203:8"><div class="text-center mb-16" data-source-loc="src/pages/Home.tsx:204:10"><span class="text-[#D4AF37] font-semibold tracking-[0.2em] uppercase text-sm" data-source-loc="src/pages/Home.tsx:205:12">Naša kolekcija</span><h2 class="text-4xl sm:text-5xl font-bold text-[#F4E4BC] mt-4 font-serif" data-source-loc="src/pages/Home.tsx:208:12">Vina koja ističu karakter</h2></div><div class="grid grid-cols-1 md:grid-cols-3 gap-8" data-source-loc="src/pages/Home.tsx:213:10"><div class="bg-[#FDF6E3] rounded-2xl p-8 shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 group" data-source-loc="src/pages/Home.tsx:215:14" style="opacity: 0; transform: translateY(40px);"><div class="flex justify-between items-start mb-6" data-source-loc="src/pages/Home.tsx:223:16"><h3 class="text-2xl font-bold font-serif text-[#722F37]" data-source-loc="src/pages/Home.tsx:224:18">Merlot Grand Reserve</h3><span class="px-3 py-1 bg-[#D4AF37]/20 text-[#3E2723] rounded-full text-sm font-semibold" data-source-loc="src/pages/Home.tsx:225:18">2019</span></div><p class="text-[#5D4037] leading-relaxed mb-6" data-source-loc="src/pages/Home.tsx:229:16">Premium crno vino sa aromama crne trešnje, čokolade i vanile. Zrelo, elegantno, sa dugim završetkom.</p><div class="h-1 w-16 bg-[#D4AF37] rounded-full group-hover:w-full transition-all duration-500" data-source-loc="src/pages/Home.tsx:232:16"></div></div><div class="bg-[#FDF6E3] rounded-2xl p-8 shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 group" data-source-loc="src/pages/Home.tsx:215:14" style="opacity: 0; transform: translateY(40px);"><div class="flex justify-between items-start mb-6" data-source-loc="src/pages/Home.tsx:223:16"><h3 class="text-2xl font-bold font-serif text-[#C9A227]" data-source-loc="src/pages/Home.tsx:224:18">Chardonnay Barrique</h3><span class="px-3 py-1 bg-[#D4AF37]/20 text-[#3E2723] rounded-full text-sm font-semibold" data-source-loc="src/pages/Home.tsx:225:18">2020</span></div><p class="text-[#5D4037] leading-relaxed mb-6" data-source-loc="src/pages/Home.tsx:229:16">Kompleksno belo vino sa notama zrele kruške, tropskog voća i hrastovine.</p><div class="h-1 w-16 bg-[#D4AF37] rounded-full group-hover:w-full transition-all duration-500" data-source-loc="src/pages/Home.tsx:232:16"></div></div><div class="bg-[#FDF6E3] rounded-2xl p-8 shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 group" data-source-loc="src/pages/Home.tsx:215:14" style="opacity: 0; transform: translateY(40px);"><div class="flex justify-between items-start mb-6" data-source-loc="src/pages/Home.tsx:223:16"><h3 class="text-2xl font-bold font-serif text-[#D4AF37]" data-source-loc="src/pages/Home.tsx:224:18">Rose Selection</h3><span class="px-3 py-1 bg-[#D4AF37]/20 text-[#3E2723] rounded-full text-sm font-semibold" data-source-loc="src/pages/Home.tsx:225:18">2021</span></div><p class="text-[#5D4037] leading-relaxed mb-6" data-source-loc="src/pages/Home.tsx:229:16">Sveže i voćno ruže sa aromama jagode, maline i cvetnih nota. Savršeno za letnje dane.</p><div class="h-1 w-16 bg-[#D4AF37] rounded-full group-hover:w-full transition-all duration-500" data-source-loc="src/pages/Home.tsx:232:16"></div></div></div></div></section><section class="py-16 sm:py-24 bg-[#FDF6E3]" data-source-loc="src/pages/Home.tsx:240:6"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" data-source-loc="src/pages/Home.tsx:241:8"><div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center" data-source-loc="src/pages/Home.tsx:242:10"><div class="space-y-4 sm:space-y-6 order-2 lg:order-1" data-source-loc="src/pages/Home.tsx:243:12" style="opacity: 0; transform: translateX(-50px);"><span class="text-[#D4AF37] font-semibold tracking-[0.2em] uppercase text-sm" data-source-loc="src/pages/Home.tsx:249:14">Doživljaj</span><h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#3E2723] font-serif leading-tight" data-source-loc="src/pages/Home.tsx:252:14">Degustacije u srcu vinograda</h2><p class="text-[#5D4037] text-base sm:text-lg leading-relaxed" data-source-loc="src/pages/Home.tsx:255:14">Pozivamo vas da prođete kroz naše vinograde, podrum i degustacionu salu. Uživajte u vođenim degustacijama koje uključuje 5 različitih vina, domaće specijalitete i priču o svakom gutljaju.</p><ul class="space-y-3 text-[#5D4037]" data-source-loc="src/pages/Home.tsx:260:14"><li class="flex items-start gap-3" data-source-loc="src/pages/Home.tsx:261:16"><div class="w-2 h-2 rounded-full bg-[#D4AF37] mt-2 shrink-0" data-source-loc="src/pages/Home.tsx:262:18"></div>Vođene ture kroz vinograd i podrum</li><li class="flex items-start gap-3" data-source-loc="src/pages/Home.tsx:265:16"><div class="w-2 h-2 rounded-full bg-[#D4AF37] mt-2 shrink-0" data-source-loc="src/pages/Home.tsx:266:18"></div>Premium degustacije sa somelijerom</li><li class="flex items-start gap-3" data-source-loc="src/pages/Home.tsx:269:16"><div class="w-2 h-2 rounded-full bg-[#D4AF37] mt-2 shrink-0" data-source-loc="src/pages/Home.tsx:270:18"></div>Organizacija privatnih proslava i venčanja</li></ul><a class="inline-flex items-center gap-2 px-6 sm:px-8 py-3 sm:py-4 bg-[#3E2723] hover:bg-[#5D4037] text-[#F4E4BC] font-semibold rounded-full transition-all duration-300 shadow-lg hover:shadow-xl" data-source-loc="src/pages/Home.tsx:274:14" href="https://vinarija-merlot-0egm.arcada.app/kontakt" data-discover="true">Rezervišite svoj termin<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right w-5 h-5" aria-hidden="true" data-source-loc="src/pages/Home.tsx:279:16"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div><div class="relative order-1 lg:order-2" data-source-loc="src/pages/Home.tsx:283:12" style="opacity: 0; transform: translateX(50px);"><img alt="Degustacija vina" class="rounded-lg shadow-2xl w-full h-[300px] sm:h-[400px] lg:h-[500px] object-cover" data-source-loc="src/pages/Home.tsx:289:14" src="./Vinarija Merlot _ Tradicija i Strast_files/tasting.jpg"><div class="absolute -bottom-4 -left-4 sm:-bottom-6 sm:-left-6 bg-[#D4AF37] text-[#3E2723] p-4 sm:p-6 rounded-lg shadow-xl hidden sm:block" data-source-loc="src/pages/Home.tsx:294:14"><div class="text-2xl sm:text-3xl font-bold font-serif" data-source-loc="src/pages/Home.tsx:295:16">5+</div><div class="text-xs sm:text-sm font-medium" data-source-loc="src/pages/Home.tsx:296:16">vrsta degustacija</div></div></div></div></div></section><section class="py-24 relative" data-source-loc="src/pages/Home.tsx:304:6"><div class="absolute inset-0 bg-cover bg-center bg-fixed" data-source-loc="src/pages/Home.tsx:305:8" style="background-image: url(&quot;/images/grapes.jpg&quot;);"><div class="absolute inset-0 bg-[#3E2723]/75" data-source-loc="src/pages/Home.tsx:309:10"></div></div><div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center" data-source-loc="src/pages/Home.tsx:311:8"><h2 class="text-4xl sm:text-5xl font-bold text-[#F4E4BC] mb-6 font-serif" data-source-loc="src/pages/Home.tsx:312:10">Spremni da otkrijete ukus tradicije?</h2><p class="text-xl text-[#F4E4BC]/90 mb-10" data-source-loc="src/pages/Home.tsx:315:10">Kontaktirajte nas i zakažite posetu. Radujemo se što ćemo vas ugostiti u našem vinogradu.</p><a class="inline-flex items-center gap-2 px-10 py-5 bg-[#D4AF37] hover:bg-[#C9A227] text-[#3E2723] font-bold text-lg rounded-full transition-all duration-300 shadow-2xl hover:shadow-3xl hover:-translate-y-1" data-source-loc="src/pages/Home.tsx:318:10" href="https://vinarija-merlot-0egm.arcada.app/kontakt" data-discover="true">Kontaktirajte nas<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right w-6 h-6" aria-hidden="true" data-source-loc="src/pages/Home.tsx:323:12"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div></section></div></main><footer class="bg-[#2D1B16] text-[#F4E4BC] border-t-4 border-[#D4AF37]" data-source-loc="src/components/Footer.tsx:6:4"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16" data-source-loc="src/components/Footer.tsx:7:6"><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10" data-source-loc="src/components/Footer.tsx:8:8"><div class="space-y-4" data-source-loc="src/components/Footer.tsx:10:10"><a class="flex items-center gap-3" data-source-loc="src/components/Footer.tsx:11:12" href="https://vinarija-merlot-0egm.arcada.app/" data-discover="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-wine w-8 h-8 text-[#D4AF37]" aria-hidden="true" data-source-loc="src/components/Footer.tsx:12:14"><path d="M8 22h8"></path><path d="M7 10h10"></path><path d="M12 15v7"></path><path d="M12 15a5 5 0 0 0 5-5c0-2-.5-4-2-8H9c-1.5 4-2 6-2 8a5 5 0 0 0 5 5Z"></path></svg><div class="flex flex-col" data-source-loc="src/components/Footer.tsx:13:14"><span class="text-2xl font-bold tracking-wider font-serif" data-source-loc="src/components/Footer.tsx:14:16">MERLOT</span><span class="text-xs text-[#D4AF37] tracking-[0.3em] uppercase" data-source-loc="src/components/Footer.tsx:15:16">Vinarija</span></div></a><p class="text-[#D4AF37]/80 text-sm leading-relaxed" data-source-loc="src/components/Footer.tsx:18:12">Porodična vinarija sa tradicijom dugom preko 120 godina. Stvaramo vina koja pričaju priču o našem zemljištu, strasti i posvećenosti.</p></div><div data-source-loc="src/components/Footer.tsx:25:10"><h3 class="text-[#D4AF37] font-semibold text-lg mb-4 tracking-wide" data-source-loc="src/components/Footer.tsx:26:12">Brzi linkovi</h3><ul class="space-y-3" data-source-loc="src/components/Footer.tsx:27:12"><li data-source-loc="src/components/Footer.tsx:33:16"><a class="text-[#F4E4BC]/80 hover:text-[#D4AF37] transition-colors text-sm" data-source-loc="src/components/Footer.tsx:34:18" href="https://vinarija-merlot-0egm.arcada.app/" data-discover="true">Početna</a></li><li data-source-loc="src/components/Footer.tsx:33:16"><a class="text-[#F4E4BC]/80 hover:text-[#D4AF37] transition-colors text-sm" data-source-loc="src/components/Footer.tsx:34:18" href="https://vinarija-merlot-0egm.arcada.app/o-nama" data-discover="true">O nama</a></li><li data-source-loc="src/components/Footer.tsx:33:16"><a class="text-[#F4E4BC]/80 hover:text-[#D4AF37] transition-colors text-sm" data-source-loc="src/components/Footer.tsx:34:18" href="https://vinarija-merlot-0egm.arcada.app/kontakt" data-discover="true">Kontakt</a></li></ul></div><div data-source-loc="src/components/Footer.tsx:46:10"><h3 class="text-[#D4AF37] font-semibold text-lg mb-4 tracking-wide" data-source-loc="src/components/Footer.tsx:47:12">Kontakt</h3><ul class="space-y-3 text-sm" data-source-loc="src/components/Footer.tsx:48:12"><li class="flex items-start gap-3 text-[#F4E4BC]/80" data-source-loc="src/components/Footer.tsx:49:14"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin w-5 h-5 text-[#D4AF37] shrink-0" aria-hidden="true" data-source-loc="src/components/Footer.tsx:50:16"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg><span data-source-loc="src/components/Footer.tsx:51:16">Vinogradarska 88, 11000 Beograd, Srbija</span></li><li class="flex items-center gap-3 text-[#F4E4BC]/80" data-source-loc="src/components/Footer.tsx:53:14"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-phone w-5 h-5 text-[#D4AF37] shrink-0" aria-hidden="true" data-source-loc="src/components/Footer.tsx:54:16"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"></path></svg><span data-source-loc="src/components/Footer.tsx:55:16">+381 11 123 4567</span></li><li class="flex items-center gap-3 text-[#F4E4BC]/80" data-source-loc="src/components/Footer.tsx:57:14"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mail w-5 h-5 text-[#D4AF37] shrink-0" aria-hidden="true" data-source-loc="src/components/Footer.tsx:58:16"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path><rect x="2" y="4" width="20" height="16" rx="2"></rect></svg><span data-source-loc="src/components/Footer.tsx:59:16">info@vinarijamerlot.rs</span></li></ul></div><div data-source-loc="src/components/Footer.tsx:65:10"><h3 class="text-[#D4AF37] font-semibold text-lg mb-4 tracking-wide" data-source-loc="src/components/Footer.tsx:66:12">Radno vreme</h3><ul class="space-y-3 text-sm text-[#F4E4BC]/80" data-source-loc="src/components/Footer.tsx:67:12"><li class="flex items-start gap-3" data-source-loc="src/components/Footer.tsx:68:14"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-clock w-5 h-5 text-[#D4AF37] shrink-0" aria-hidden="true" data-source-loc="src/components/Footer.tsx:69:16"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg><div data-source-loc="src/components/Footer.tsx:70:16"><p data-source-loc="src/components/Footer.tsx:71:18">Pon - Pet: 09:00 - 18:00</p><p data-source-loc="src/components/Footer.tsx:72:18">Subota: 10:00 - 16:00</p><p data-source-loc="src/components/Footer.tsx:73:18">Nedelja: Zatvoreno</p></div></li></ul><div class="flex gap-4 mt-6" data-source-loc="src/components/Footer.tsx:77:12"><a href="https://vinarija-merlot-0egm.arcada.app/#" class="p-2 rounded-full bg-[#D4AF37]/10 hover:bg-[#D4AF37]/30 text-[#D4AF37] transition-colors" aria-label="Facebook" data-source-loc="src/components/Footer.tsx:78:14"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-facebook w-5 h-5" aria-hidden="true" data-source-loc="src/components/Footer.tsx:83:16"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a><a href="https://vinarija-merlot-0egm.arcada.app/#" class="p-2 rounded-full bg-[#D4AF37]/10 hover:bg-[#D4AF37]/30 text-[#D4AF37] transition-colors" aria-label="Instagram" data-source-loc="src/components/Footer.tsx:85:14"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-instagram w-5 h-5" aria-hidden="true" data-source-loc="src/components/Footer.tsx:90:16"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg></a></div></div></div><div class="mt-12 pt-8 border-t border-[#D4AF37]/20 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-[#F4E4BC]/60" data-source-loc="src/components/Footer.tsx:96:8"><p data-source-loc="src/components/Footer.tsx:97:10">© 2026 Vinarija Merlot. Sva prava zadržana.</p><p data-source-loc="src/components/Footer.tsx:98:10">Uživajte odgovorno. Alkohol nije za maloletnike.</p></div></div></footer></div></div>
+      <script data-element-picker="">/**
+ * Agon Element Picker — injected into the preview iframe.
+ *
+ * Listens for postMessage from the parent to toggle inspect mode.
+ * In inspect mode, hovering highlights elements and clicking sends
+ * the element's source location (from data-source-loc) back to the parent.
+ *
+ * Protocol:
+ *   Parent -> iframe:  { type: 'inspect:mode', enabled: true/false }
+ *   iframe -> Parent:  { type: 'element:selected', file, line, column, tag, text, classes, id }
+ */
+(function () {
+  'use strict';
+
+  var inspectEnabled = false;
+  var overlay = null;
+  var label = null;
+  var currentTarget = null;
+
+  function createOverlay() {
+    if (overlay) return;
+
+    overlay = document.createElement('div');
+    overlay.id = '__picker-overlay';
+    overlay.style.cssText = [
+      'position: fixed',
+      'pointer-events: none',
+      'z-index: 2147483647',
+      'border: 2px solid #3b82f6',
+      'background: rgba(59, 130, 246, 0.08)',
+      'transition: all 0.05s ease-out',
+      'display: none',
+      'box-sizing: border-box',
+    ].join(';');
+
+    label = document.createElement('div');
+    label.id = '__picker-label';
+    label.style.cssText = [
+      'position: fixed',
+      'pointer-events: none',
+      'z-index: 2147483647',
+      'background: #1e40af',
+      'color: #fff',
+      'font: 11px/1.4 monospace',
+      'padding: 2px 6px',
+      'border-radius: 3px',
+      'white-space: nowrap',
+      'display: none',
+      'max-width: 400px',
+      'overflow: hidden',
+      'text-overflow: ellipsis',
+    ].join(';');
+
+    document.body.appendChild(overlay);
+    document.body.appendChild(label);
+  }
+
+  function removeOverlay() {
+    if (overlay) { overlay.remove(); overlay = null; }
+    if (label) { label.remove(); label = null; }
+  }
+
+  function findSourceAttr(el) {
+    while (el && el !== document.body && el !== document.documentElement) {
+      var src = el.getAttribute('data-source-loc');
+      if (src) return { element: el, source: src };
+      el = el.parentElement;
+    }
+    return null;
+  }
+
+  function parseSource(sourceStr) {
+    // Format: "relative/path.tsx:line:col"
+    var parts = sourceStr.split(':');
+    if (parts.length < 3) return { file: sourceStr, line: 0, column: 0 };
+    var col = parseInt(parts.pop(), 10);
+    var line = parseInt(parts.pop(), 10);
+    var file = parts.join(':'); // rejoin in case path has colons (unlikely but safe)
+    return { file: file, line: line, column: col };
+  }
+
+  function highlightElement(el) {
+    if (!overlay || !el) return;
+
+    var rect = el.getBoundingClientRect();
+    overlay.style.top = rect.top + 'px';
+    overlay.style.left = rect.left + 'px';
+    overlay.style.width = rect.width + 'px';
+    overlay.style.height = rect.height + 'px';
+    overlay.style.display = 'block';
+
+    var tag = el.tagName.toLowerCase();
+    var src = el.getAttribute('data-source-loc');
+    var labelText = '<' + tag + '>';
+    if (src) {
+      var parsed = parseSource(src);
+      labelText += '  ' + parsed.file + ':' + parsed.line;
+    }
+    label.textContent = labelText;
+
+    // Position label above the element, or below if too close to top
+    var labelTop = rect.top - 22;
+    if (labelTop < 4) labelTop = rect.bottom + 4;
+    label.style.top = labelTop + 'px';
+    label.style.left = Math.max(4, rect.left) + 'px';
+    label.style.display = 'block';
+  }
+
+  function hideOverlay() {
+    if (overlay) overlay.style.display = 'none';
+    if (label) label.style.display = 'none';
+    currentTarget = null;
+  }
+
+  function onMouseOver(e) {
+    if (!inspectEnabled) return;
+    var target = e.target;
+
+    // Skip our own overlay elements
+    if (target === overlay || target === label) return;
+    if (target.id === '__picker-overlay' || target.id === '__picker-label') return;
+
+    var found = findSourceAttr(target);
+    if (found) {
+      currentTarget = found.element;
+      highlightElement(found.element);
+    } else {
+      currentTarget = target;
+      highlightElement(target);
+    }
+  }
+
+  function onMouseOut(e) {
+    if (!inspectEnabled) return;
+    var related = e.relatedTarget;
+    if (related === overlay || related === label) return;
+    if (!e.relatedTarget || e.relatedTarget === document) {
+      hideOverlay();
+    }
+  }
+
+  function onClick(e) {
+    if (!inspectEnabled) return;
+
+    e.preventDefault();
+    e.stopPropagation();
+    e.stopImmediatePropagation();
+
+    var target = e.target;
+    if (target === overlay || target === label) return;
+
+    var found = findSourceAttr(target);
+    var element = found ? found.element : target;
+    var sourceStr = found ? found.source : null;
+
+    var info = {
+      type: 'element:selected',
+      tag: element.tagName.toLowerCase(),
+      text: (element.textContent || '').trim().substring(0, 200),
+      classes: element.className && typeof element.className === 'string'
+        ? element.className.substring(0, 300) : '',
+      id: element.id || '',
+      file: null,
+      line: null,
+      column: null,
+    };
+
+    if (sourceStr) {
+      var parsed = parseSource(sourceStr);
+      info.file = parsed.file;
+      info.line = parsed.line;
+      info.column = parsed.column;
+    }
+
+    // Send to parent
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage(info, '*');
+    }
+    // Also log locally for standalone testing
+    console.log('[element-picker] Selected:', info);
+  }
+
+  function enableInspect() {
+    if (inspectEnabled) return;
+    inspectEnabled = true;
+    createOverlay();
+    document.addEventListener('mouseover', onMouseOver, true);
+    document.addEventListener('mouseout', onMouseOut, true);
+    document.addEventListener('click', onClick, true);
+    document.body.style.cursor = 'crosshair';
+    console.log('[element-picker] Inspect mode ON');
+  }
+
+  function disableInspect() {
+    if (!inspectEnabled) return;
+    inspectEnabled = false;
+    document.removeEventListener('mouseover', onMouseOver, true);
+    document.removeEventListener('mouseout', onMouseOut, true);
+    document.removeEventListener('click', onClick, true);
+    hideOverlay();
+    removeOverlay();
+    document.body.style.cursor = '';
+    console.log('[element-picker] Inspect mode OFF');
+  }
+
+  // Listen for commands from parent
+  window.addEventListener('message', function (e) {
+    if (!e.data || typeof e.data.type !== 'string') return;
+
+    if (e.data.type === 'inspect:mode') {
+      if (e.data.enabled) {
+        enableInspect();
+      } else {
+        disableInspect();
+      }
+    }
+  });
+
+  // Also support toggling via keyboard (Alt+Shift+I) for standalone testing
+  document.addEventListener('keydown', function (e) {
+    if (e.altKey && e.shiftKey && e.key === 'I') {
+      if (inspectEnabled) {
+        disableInspect();
+      } else {
+        enableInspect();
+      }
+    }
+  });
+
+  console.log('[element-picker] Loaded. Waiting for inspect-mode command (or press Alt+Shift+I).');
+})();
+</script>
+  <script defer="" src="./Vinarija Merlot _ Tradicija i Strast_files/v833ccba57c9e4d2798f2e76cebdd09a11778172276447" integrity="sha512-57MDmcccJXYtNnH+ZiBwzC4jb2rvgVCEokYN+L/nLlmO8rfYT/gIpW2A569iJ/3b+0UEasghjuZH/ma3wIs/EQ==" data-cf-beacon="{&quot;version&quot;:&quot;2024.11.0&quot;,&quot;token&quot;:&quot;5d76eb236f3342f0954e688be3cb069f&quot;,&quot;r&quot;:1,&quot;server_timing&quot;:{&quot;name&quot;:{&quot;cfCacheStatus&quot;:true,&quot;cfEdge&quot;:true,&quot;cfExtPri&quot;:true,&quot;cfL4&quot;:true,&quot;cfOrigin&quot;:true,&quot;cfSpeedBrain&quot;:true},&quot;location_startswith&quot;:null}}" crossorigin="anonymous"></script>
+
+
+</body></html>
